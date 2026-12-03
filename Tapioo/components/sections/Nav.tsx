@@ -5,7 +5,7 @@ import ThemeToggle from '../ThemeToggle';
 import MobileMenu from '../MobileMenu';
 import { useLang } from '@/lib/i18n';
 
-export default function Nav() {
+export default function Nav({ signupUrl }: { signupUrl?: string | null }) {
   const { t, lang } = useLang();
   const target = lang === 'ar' ? '/en' : '/';
 
@@ -28,13 +28,14 @@ export default function Nav() {
         </nav>
         <div className="nav-actions">
           <a className="btn small ghost hide-sm" href="#custom">{t.nav.custom}</a>
+          {signupUrl && <a className="btn small primary nav-signup" href={signupUrl} data-track="signup">{t.signup}</a>}
           <a className="icon-btn lang-btn" href={target} hrefLang={lang === 'ar' ? 'en' : 'ar'} onClick={switchLang}
             aria-label={t.nav.langLabel} title={t.nav.langLabel}>
             {t.nav.langSwitch}
           </a>
           <ThemeToggle label={t.nav.themeLabel} />
           <CartButton />
-          <MobileMenu />
+          <MobileMenu signupUrl={signupUrl} />
         </div>
       </header>
     </>

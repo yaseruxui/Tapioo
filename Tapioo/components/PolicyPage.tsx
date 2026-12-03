@@ -1,10 +1,12 @@
 import { getDict } from '@/lib/dict';
 import { basePath, type Lang } from '@/lib/lang';
-import { CONFIG, waLink } from '@/lib/products';
+import { waLink } from '@/lib/products';
+import { getLive } from '@/lib/platform';
 
 /** Returns / privacy policy page, in either language. */
-export default function PolicyPage({ lang, kind }: { lang: Lang; kind: 'returns' | 'privacy' }) {
+export default async function PolicyPage({ lang, kind }: { lang: Lang; kind: 'returns' | 'privacy' }) {
   const t = getDict(lang);
+  const { support } = (await getLive()).site;
   const doc = t.policies[kind];
   const home = basePath(lang) || '/';
   const other = lang === 'ar' ? `/en/${kind}` : `/${kind}`;
@@ -28,8 +30,8 @@ export default function PolicyPage({ lang, kind }: { lang: Lang; kind: 'returns'
           </section>
         ))}
         <p className="policy-contact">
-          {t.policies.contact} <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a> ·{' '}
-          <a href={waLink(t.footer.hello)} target="_blank" rel="noopener" data-track="policy">{t.footer.whatsapp}</a>
+          {t.policies.contact} <a href={`mailto:${support.email}`}>{support.email}</a> ·{' '}
+          <a href={waLink(t.footer.hello, support.whatsapp)} target="_blank" rel="noopener" data-track="policy">{t.footer.whatsapp}</a>
         </p>
       </main>
     </>

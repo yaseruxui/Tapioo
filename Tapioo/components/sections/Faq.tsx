@@ -5,7 +5,7 @@ export default function Faq({ t }: SectionProps) {
   return (
     <section className="faq" id="faq">
       <header className="sec-head" data-reveal>
-        <span className="eyebrow">{f.eyebrow}</span>
+        {f.eyebrow && <span className="eyebrow">{f.eyebrow}</span>}
         <h2>{f.title}</h2>
       </header>
       <div className="faq-list">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { getProduct, waLink } from '@/lib/products';
+import { getProduct } from '@/lib/products';
 import { useLang } from '@/lib/i18n';
 import ProductArt from './ProductArt';
 import AssureLine from './AssureLine';
@@ -10,7 +10,7 @@ import { useCart } from './cart/CartProvider';
 /** Product quick view in a native <dialog> — focus trap, Escape and backdrop come for free. */
 export default function QuickView() {
   const { quick, closeQuick, add } = useCart();
-  const { t, lang, fmt } = useLang();
+  const { t, lang, fmt, wa } = useLang();
   const ref = useRef<HTMLDialogElement>(null);
   const [qty, setQty] = useState(1);
   const p = quick ? getProduct(quick) : undefined;
@@ -51,7 +51,7 @@ export default function QuickView() {
                 {t.showcase.add} · {fmt(p.price * qty)} {t.currency}
               </button>
             </div>
-            <a className="qv-ask" href={waLink(t.showcase.askMsg + pc.name)} target="_blank" rel="noopener" data-track="quickview">{t.showcase.ask}</a>
+            <a className="qv-ask" href={wa(t.showcase.askMsg + pc.name)} target="_blank" rel="noopener" data-track="quickview">{t.showcase.ask}</a>
             <AssureLine items={t.assure} />
           </div>
         </div>

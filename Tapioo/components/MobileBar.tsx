@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getProduct, waLink } from '@/lib/products';
+import { getProduct } from '@/lib/products';
 import { useLang } from '@/lib/i18n';
 import { useCart } from './cart/CartProvider';
 import { CartIcon, WhatsAppIcon } from './Icons';
@@ -12,7 +12,7 @@ import { CartIcon, WhatsAppIcon } from './Icons';
  * While the bar is up it carries the WhatsApp shortcut, so the floating button steps aside.
  */
 export default function MobileBar() {
-  const { t, lang, fmt } = useLang();
+  const { t, lang, fmt, wa } = useLang();
   const { count, total, add, open, isOpen, quick } = useCart();
   const [active, setActive] = useState<string | null>(null);
   const [past, setPast] = useState(false);
@@ -40,7 +40,7 @@ export default function MobileBar() {
 
   return (
     <div className={`mbar${show ? ' show' : ''}`} aria-hidden={!show} inert={!show}>
-      <a className="mbar-wa" href={waLink(t.float.msg)} target="_blank" rel="noopener" aria-label={t.float.label} data-track="mobile-bar">
+      <a className="mbar-wa" href={wa(t.float.msg)} target="_blank" rel="noopener" aria-label={t.float.label} data-track="mobile-bar">
         <WhatsAppIcon size={20} />
       </a>
       {p ? (
