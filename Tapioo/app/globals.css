@@ -1294,3 +1294,84 @@ em { font-style: normal; color: var(--accent-2); }
   .scard-foot .btn { width: 100%; }
   .scard p { display: none; }
 }
+
+/* ============================================================
+   Hand-made pass: fewer template tells.
+   Flat colours instead of gradients and glows, smaller radii,
+   one strong button per view, plain lists instead of icon cards,
+   headings aligned to the reading edge instead of centred.
+   ============================================================ */
+:root { --navy: #031838; --mint: #12AA85; }
+:root:not([data-theme="light"]) { --navy: #E8EEF7; }
+
+.btn { border-radius: 10px; }
+.btn:hover { transform: none; }
+.btn.primary, .btn.primary:hover { box-shadow: none; }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
+
+/* section heads read from the start edge, like the rest of the page */
+.sec-head { text-align: start; margin-inline: auto; max-width: 1300px; }
+.sec-head h2 { max-width: 720px; }
+.sec-head p { max-width: 620px; }
+.eyebrow { color: var(--muted); font-weight: 500; }
+
+/* hero: dark headline, the second line carries a marker stroke in the logo's green */
+.hero2 h1 { color: var(--navy); }
+.hero2 h1 em.scribble { color: inherit; padding-bottom: .14em;
+  /* a marker stroke drawn by hand, repeated under each line the phrase wraps to */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5c38-4.6 81-6.4 126-5.3 44 1 88 2.6 129 1.2 14-.5 27-1.6 39-3' fill='none' stroke='%2312AA85' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M14 12.4c56-3.1 128-3.6 206-1.6' fill='none' stroke='%2312AA85' stroke-opacity='.7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% .3em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero2 .hero-points { gap: 6px 0; }
+.hero2 .hero-points li::before { content: none; }
+.hero2 .hero-points li + li::before { content: "·"; content: "·" / ""; margin-inline: 12px; color: var(--muted); }
+/* the photos sit like prints on a table, not a perfect grid */
+.hero2-media > div > div, .hm-main { border-radius: 6px; }
+.hm-side > div:first-child { transform: rotate(-2.2deg) translateY(6px); }
+.hm-side > div:last-child { transform: rotate(1.6deg) translateX(-4px); }
+
+/* shop: price leads, the add button is quiet so 19 cards are not 19 blue blocks */
+.shop-tabs button { border-radius: 8px; }
+.scard-img { border-radius: 6px; }
+.scard-tag { border-radius: 4px; box-shadow: none; }
+.scard .btn.primary { background: transparent; color: var(--cream); border: 1px solid var(--faint); }
+.scard .btn.primary:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.scard .price strong { font-weight: 700; }
+
+/* how it works: a numbered run of text, no cards */
+.how3 ol { gap: 0; margin-top: 40px; counter-reset: none; }
+.how3 li { padding: 0 28px; border: 0; border-radius: 0; background: none; border-inline-start: 1px solid var(--line); }
+.how3 li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.how3 .step-n { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--mint);
+  font-size: 2.6rem; font-weight: 300; line-height: 1; margin-bottom: 14px; }
+
+/* trust: a plain list split by rules */
+.assure { gap: 0; border-top: 1px solid var(--line); }
+.as-item { flex-direction: row; gap: 12px; padding: 22px 18px 22px 0; border-radius: 0; background: none; border: 0; border-inline-end: 1px solid var(--line); }
+.as-item:last-child { border-inline-end: 0; }
+.as-ic { width: auto; height: auto; border-radius: 0; background: none; color: var(--mint); flex: none; }
+
+/* company orders: one flat block in the logo's navy */
+.custom { background: #031838; border-radius: 8px; margin: 20px var(--pad) 0; padding: 56px clamp(24px, 5vw, 64px); }
+.custom .eyebrow { background: none; border: 0; padding: 0; color: #7fd8bf; }
+.custom .btn.light { border-radius: 10px; }
+
+.faq summary::after { border-radius: 6px; }
+.faq details[open] summary::after { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .how3 li, .how3 li:first-child { padding: 18px 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+  .how3 li:first-child { border-top: 0; }
+  .how3 .step-n { font-size: 2rem; }
+  .hm-side > div:first-child, .hm-side > div:last-child { transform: none; }
+}
+@media (max-width: 780px) {
+  .as-item { padding: 14px 0; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  .custom { margin: 10px 16px 0; }
+}
+
+/* hero headline is two short sentences: keep each on one line on desktop */
+@media (min-width: 861px) { .hero2 { grid-template-columns: 1.2fr 1fr; } }
+.hero2 h1 { font-size: clamp(1.9rem, 3.1vw, 2.9rem); line-height: 1.35; }
+/* sections already carry the side padding; the head lines up with the content under it */
+:is(.trust, .faq, .reviews) .sec-head { padding-inline: 0; }
+.faq .sec-head, .faq-list { max-width: 1000px; }

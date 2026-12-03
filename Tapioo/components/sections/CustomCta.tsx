@@ -5,7 +5,6 @@ export default function CustomCta({ t }: SectionProps) {
   const c = t.custom;
   return (
     <section className="custom" id="custom">
-      <div className="custom-orbs" aria-hidden="true"><i /><i /><i /></div>
       <div className="custom-inner" data-reveal>
         <div>
           <span className="eyebrow">{c.eyebrow}</span>

@@ -16,7 +16,10 @@ export default function Hero({ t, lang }: SectionProps) {
   return (
     <section className="hero2" id="top">
       <div className="hero2-copy">
-        <h1>{h.title1}<br /><em>{h.title2}</em></h1>
+        <h1>
+          {h.title1}<br />
+          <em className="scribble">{h.title2}</em>
+        </h1>
         <p>{h.text}</p>
         <div className="cta-row">
           <a className="btn primary" href="#shop">{h.tools}</a>
