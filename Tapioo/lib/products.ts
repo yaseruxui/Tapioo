@@ -153,7 +153,8 @@ export const PRODUCTS: Product[] = [
 ];
 
 // ---------- helpers ----------
-export const waLink = (text: string) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+/** WhatsApp chat link. `number` comes from the platform's support settings when it is reachable. */
+export const waLink = (text: string, number: string = CONFIG.whatsapp) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 export const getProduct = (id: string) => PRODUCTS.find(p => p.id === id);
 
 /** Products that have a catalog photo in /public/products/<id>-a.webp. The rest fall back to the SVG art. */

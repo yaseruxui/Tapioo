@@ -1375,3 +1375,45 @@ em { font-style: normal; color: var(--accent-2); }
 /* sections already carry the side padding; the head lines up with the content under it */
 :is(.trust, .faq, .reviews) .sec-head { padding-inline: 0; }
 .faq .sec-head, .faq-list { max-width: 1000px; }
+
+/* ---------- platform plans (live from the admin panel) ---------- */
+.plans { max-width: 1300px; margin: 0 auto; padding: 70px var(--pad); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.plans-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 34px; }
+.plans-head p { color: var(--muted); max-width: 600px; margin-top: 10px; }
+.plans-period { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--ink-2); }
+.plans-period button { padding: 7px 16px; border-radius: 8px; font-family: var(--f-display); font-weight: 600; font-size: .9rem; color: var(--muted); }
+.plans-period button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.plans-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: var(--ink-2); }
+.plan { position: relative; display: flex; flex-direction: column; padding: 28px 26px; border-inline-start: 1px solid var(--line); }
+.plan:first-child { border-inline-start: 0; }
+.plan.hot { box-shadow: inset 0 3px 0 var(--mint); }
+.plan-tag { position: absolute; top: 14px; inset-inline-end: 18px; font-size: .78rem; font-weight: 600; color: var(--mint); }
+.plan h3 { font-size: 1.2rem; }
+.plan-desc { color: var(--muted); font-size: .9rem; margin-top: 4px; min-height: 3em; }
+.plan-price { margin: 18px 0 14px; }
+.plan-price strong { font-family: var(--f-display); font-size: 2rem; font-weight: 700; }
+.plan-price strong.req { font-size: 1.4rem; }
+.plan-price small { color: var(--muted); }
+.plan-limits, .plan-perks { list-style: none; font-size: .9rem; }
+.plan-limits { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.plan-limits b { color: var(--cream); font-family: var(--f-display); }
+.plan-perks { display: grid; gap: 6px; padding: 14px 0 22px; }
+.plan-perks li { padding-inline-start: 16px; position: relative; }
+.plan-perks li::before { content: ""; position: absolute; inset-inline-start: 0; top: .75em; width: 7px; height: 2px; background: var(--mint); }
+.plan .btn { margin-top: auto; }
+.plans .sample-note { margin: -16px 0 20px; }
+
+/* announcement from the admin panel, above the hero headline */
+.site-banner { display: inline-block; margin-bottom: 18px; padding: 6px 12px; border-radius: 6px; font-size: .88rem; font-weight: 500;
+  background: var(--accent-soft); color: var(--accent); border-inline-start: 3px solid currentColor; }
+.site-banner.tone-success { background: rgba(18, 170, 133, .12); color: #0b7a5f; }
+.site-banner.tone-warning, .site-banner.tone-warn { background: rgba(245, 158, 11, .14); color: #92400e; }
+.site-banner.tone-danger, .site-banner.tone-error { background: rgba(220, 38, 38, .1); color: #b91c1c; }
+
+@media (max-width: 760px) {
+  .plans { padding: 50px var(--pad); }
+  .plan { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .plan:first-child { border-top: 0; }
+  .nav-signup { padding: 8px 12px; }
+}
+@media (min-width: 761px) { .nav-actions > .btn.small.nav-signup { display: inline-flex; } }

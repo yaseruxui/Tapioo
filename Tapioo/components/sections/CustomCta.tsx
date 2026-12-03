@@ -1,7 +1,7 @@
 import { waLink } from '@/lib/products';
 import type { SectionProps } from '@/lib/dict';
 
-export default function CustomCta({ t }: SectionProps) {
+export default function CustomCta({ t, live }: SectionProps) {
   const c = t.custom;
   return (
     <section className="custom" id="custom">
@@ -11,7 +11,7 @@ export default function CustomCta({ t }: SectionProps) {
           <h2>{c.title1}<br />{c.title2}</h2>
           <p>{c.text}</p>
         </div>
-        <a className="btn light" href={waLink(c.msg)} target="_blank" rel="noopener" data-track="custom">{c.cta}</a>
+        <a className="btn light" href={waLink(c.msg, live?.site.support.whatsapp)} target="_blank" rel="noopener" data-track="custom">{c.cta}</a>
       </div>
     </section>
   );

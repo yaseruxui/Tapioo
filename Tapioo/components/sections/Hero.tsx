@@ -10,12 +10,15 @@ const CARD = getProduct('rev-card')!;
 const STICKER = getProduct('rev-sticker')!;
 
 /** Hero: the promise and the price on one side, the three core review tools photographed on the other. */
-export default function Hero({ t, lang }: SectionProps) {
+export default function Hero({ t, lang, live }: SectionProps) {
+  const banner = live?.site.banner;
   const h = t.hero;
   const fmt = makeFmt(lang);
   return (
     <section className="hero2" id="top">
       <div className="hero2-copy">
+        {/* announcement set from the platform's admin panel */}
+        {banner && <p className={`site-banner tone-${banner.tone.replace(/[^a-z]/g, '')}`} role="status">{banner.text}</p>}
         <h1>
           {h.title1}<br />
           <em className="scribble">{h.title2}</em>

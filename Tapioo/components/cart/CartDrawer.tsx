@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { getProduct, waLink } from '@/lib/products';
+import { getProduct } from '@/lib/products';
 import { useLang } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import { scrollToId } from '@/lib/scroll';
@@ -11,7 +11,7 @@ import { BUNDLE_TOAST, cartItems, useCart } from './CartProvider';
 
 export default function CartDrawer() {
   const { cart, count, total, isOpen, close, change, toast } = useCart();
-  const { t, lang, fmt } = useLang();
+  const { t, lang, fmt, wa } = useLang();
   const c = t.cart, cur = t.currency;
   const ids = Object.keys(cart).filter(id => getProduct(id));
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -38,7 +38,7 @@ export default function CartDrawer() {
     });
     const msg = `${c.msgHead}\n${lines.join('\n')}\n\n${c.msgTotal}: ${fmt(total)} ${cur}`;
     track('begin_checkout', { items: cartItems(cart) });
-    window.open(waLink(msg), '_blank', 'noopener');
+    window.open(wa(msg), '_blank', 'noopener');
   };
 
   // Empty cart: close and take the visitor to the products.

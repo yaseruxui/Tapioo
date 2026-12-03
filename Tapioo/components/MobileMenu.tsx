@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { waLink } from '@/lib/products';
 import { useLang } from '@/lib/i18n';
 import { lockScroll, scrollToId } from '@/lib/scroll';
 import { DOT_SECTIONS } from './ScrollUi';
@@ -11,8 +10,8 @@ import { WhatsAppIcon } from './Icons';
  * Section menu for phones and tablets (the nav links are hidden below 1100px).
  * A native modal <dialog>, so focus stays inside and Escape closes it.
  */
-export default function MobileMenu() {
-  const { t } = useLang();
+export default function MobileMenu({ signupUrl }: { signupUrl?: string | null }) {
+  const { t, wa } = useLang();
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -51,7 +50,8 @@ export default function MobileMenu() {
           </nav>
           <div className="menu-cta">
             <button type="button" className="btn primary full" onClick={() => go('custom')}>{t.nav.custom}</button>
-            <a className="btn ghost full" href={waLink(t.float.msg)} target="_blank" rel="noopener" data-track="menu">
+            {signupUrl && <a className="btn ghost full" href={signupUrl} data-track="signup-menu">{t.signup}</a>}
+            <a className="btn ghost full" href={wa(t.float.msg)} target="_blank" rel="noopener" data-track="menu">
               <WhatsAppIcon size={20} /> {t.float.label}
             </a>
           </div>
